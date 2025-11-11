@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>GioStore</title>
+        <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+        <link rel="stylesheet" href="{% static 'css/site.css' %}">  {# CSS propio a nivel proyecto #}
+    </head>
+    <body class="d-flex flex-column min-vh-100">
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+          <div class="container">
+            <!-- Logo GioStore: ahora redirige al home -->
+            <a class="navbar-brand fw-bold" href="{% url 'core:home' %}">GioStore</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <!-- Botón Inicio: ahora redirige al home -->
+                  <a class="nav-link active" aria-current="page" href="{% url 'core:home' %}">Inicio</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Catálogo</a>
+                </li>
+              </ul>
+
+              <div class="d-flex align-items-center">
+                {% if user.is_authenticated %}
+                  <span class="text-muted me-3">Hola, <strong>{{ user.username }}</strong></span>
+                  <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+                  </form>
+                {% else %}
+                  <a class="btn btn-outline-primary me-2" href="{% url 'login' %}">Iniciar sesión</a>
+                  <a class="btn btn-primary" href="{% url 'register' %}">Registrarse</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="flex-grow-1">
+          <!-- Mensajes de Django (success, error, info, warning) -->
+          {% if messages %}
+            <div class="container mt-3">
+              {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          
+          {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-light text-muted mt-auto py-4 border-top">
+          <div class="container d-flex justify-content-between align-items-center">
+            <small>&copy; {{ now|default:2025 }} GioStore — Tienda de peluches Pokémon</small>
+            <div>
+              <a class="text-muted me-3" href="#">Términos</a>
+              <a class="text-muted" href="#">Contacto</a>
+            </div>
+          </div>
+        </footer>
+
+        <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    </body>
+</html>

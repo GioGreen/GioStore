@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="card-title text-center mb-4">Iniciar sesión</h2>
+          
+          <!-- Mensajes de error general -->
+          {% if form.errors %}
+            <div class="alert alert-danger" role="alert">
+              Usuario o contraseña incorrectos. Intenta de nuevo.
+            </div>
+          {% endif %}
+          
+          <!-- Formulario de login -->
+          <form method="post">
+            {% csrf_token %}
+            
+            <!-- Campo: Username -->
+            <div class="mb-3">
+              <label for="id_username" class="form-label">Nombre de usuario</label>
+              <input 
+                type="text" 
+                name="username" 
+                class="form-control" 
+                id="id_username" 
+                placeholder="Tu nombre de usuario"
+                required
+                autofocus
+              >
+            </div>
+            
+            <!-- Campo: Password -->
+            <div class="mb-3">
+              <label for="id_password" class="form-label">Contraseña</label>
+              <input 
+                type="password" 
+                name="password" 
+                class="form-control" 
+                id="id_password" 
+                placeholder="Tu contraseña"
+                required
+              >
+            </div>
+            
+            <!-- Hidden: next (para redirigir después del login) -->
+            <input type="hidden" name="next" value="{{ next }}">
+            
+            <!-- Botón submit -->
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" class="btn btn-primary btn-lg">
+                Entrar
+              </button>
+            </div>
+          </form>
+          
+          <!-- Links adicionales -->
+          <div class="text-center mt-3">
+            <small class="text-muted">
+              ¿No tienes cuenta? 
+              <a href="{% url 'register' %}">Regístrate aquí</a>
+            </small>
+          </div>
+          <!--
+          <div class="text-center mt-2">
+            <small>
+              <a href="{ % url 'passwrd_reset' % }" class="text-muted">¿Olvidaste tu contraseña?</a>
+            </small>
+          </div>
+          -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
